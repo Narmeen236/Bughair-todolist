@@ -1,0 +1,25 @@
+C4Component
+    title Component diagram for Web API
+
+    ContainerDb(db, "Database", "PostgreSQL", "Stores users, tasks, sync settings, and history")
+    System_Ext(mycourses, "MyCourses", "External e-learning system")
+
+    Container_Boundary(api_boundary, "Web API") {
+        Component(auth, "Authentication & Authorization", "FastAPI Security", "Handles login, token validation, and access control [cite: 63]")
+        Component(taskmgmt, "Task Management", "Python Service", "CRUD operations for manual and imported tasks [cite: 64]")
+        Component(syncorch, "MyCourses Sync Orchestrator", "Python Service", "Manages sync workflow and update logic [cite: 65]")
+        Component(myc_client, "MyCourses Client", "HTTP Client", "Calls MyCourses web services and handles JSON [cite: 66]")
+        Component(mapping, "Mapping Component", "Python Mapper", "Converts external data into internal task model [cite: 67]")
+        Component(synchist, "Sync History", "Python Service", "Records sync outcomes and errors [cite: 68]")
+        Component(dataaccess, "Data Access", "SQLAlchemy/ORM", "Transactional database access for all components [cite: 69]")
+    }
+
+    Rel(auth, dataaccess, "Validates user data", "SQL")
+    Rel(taskmgmt, auth, "Checks permissions")
+    Rel(taskmgmt, dataaccess, "Reads/Writes tasks", "SQL")
+    Rel(syncorch, myc_client, "Triggers sync calls", "HTTPS")
+    Rel(syncorch, mapping, "Uses to map data")
+    Rel(syncorch, synchist, "Logs results")
+    Rel(mapping, dataaccess, "Updates task records", "SQL")
+    Rel(dataaccess, db, "Executes SQL", "SQL")
+    Rel(myc_client, mycourses, "Requests assignments", "HTTPS/JSON")

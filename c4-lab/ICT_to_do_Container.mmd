@@ -1,0 +1,27 @@
+C4Container
+    title Container diagram for ICT To Do List
+
+    Person(student, "Student", "Manages personal tasks and tracks course work by syncing assignments from MyCourses") 
+    Person(instructor, "Instructor", "Views teaching-related tasks and monitors assignment deadlines") 
+    Person(admin, "System Administrator", "Manages system configuration and monitors sync health") 
+
+    System_Ext(mycourses, "MyCourses", "External ICT e-learning system that owns course, assignment, and submission data")
+
+    System_Boundary(ict_todo, "ICT To Do List") {
+        Container(web_app, "Web App", "React", "Browser-based user interface for task management") 
+        Container(mobile_app, "Mobile App", "Flutter", "Cross-platform mobile application for iOS and Android") 
+        Container(web_api, "Web API", "Python, FastAPI", "Provides task management logic and REST endpoints via JSON/HTTPS") 
+        ContainerDb(db, "Database", "PostgreSQL", "Stores user profiles, tasks, sync settings, and history")
+        Container(connector, "MyCourses Connector", "Python", "Integration module that calls MyCourses services and maps data") 
+    }
+
+    Rel(student, web_app, "Uses", "HTTPS") 
+    Rel(student, mobile_app, "Uses", "HTTPS")
+    Rel(instructor, web_app, "Uses to view tasks", "HTTPS") 
+    Rel(admin, web_app, "Uses admin interface", "HTTPS") 
+
+    Rel(web_app, web_api, "Makes API calls", "JSON/HTTPS") 
+    Rel(mobile_app, web_api, "Makes API calls", "JSON/HTTPS") 
+    Rel(web_api, db, "Reads from and writes to", "SQL/ORM") 
+    Rel(web_api, connector, "Triggers sync", "Internal Call") 
+    Rel(connector, mycourses, "Retrieves data from", "HTTPS/JSON") 

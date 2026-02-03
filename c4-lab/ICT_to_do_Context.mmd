@@ -1,0 +1,16 @@
+C4Context
+title System Context diagram for ICT To Do List
+
+Person(student, "Student", "Creates and manages personal tasks; imports and tracks MyCourses assignments")
+Person(instructor, "Instructor", "Views teaching-related tasks and monitors assignment deadlines for courses they teach; cannot view students' private tasks")
+Person(admin, "System Administrator", "Manages system configuration, user accounts, and monitors sync health and history via admin interface")
+
+System(ict_todo, "ICT To Do List", "Task management system (web + mobile) that stores tasks, sync settings and sync history")
+System_Ext(mycourses, "MyCourses", "External ICT e-learning system providing courses, assignments and submission status (source of truth)")
+
+Rel(student, ict_todo, "Uses Web App or Mobile App to create, view, update, delete and mark tasks (manual and imported)", "HTTPS/JSON")
+Rel(instructor, ict_todo, "Uses Web App to view teaching-related tasks and course deadlines; cannot access students' private tasks", "HTTPS/JSON")
+Rel(admin, ict_todo, "Uses admin interface to configure settings and view sync health, logs and results", "HTTPS/JSON")
+Rel(ict_todo, mycourses, "Retrieves list of active courses, assignments and submission status; treats MyCourses as source of truth for imported assignments", "HTTPS/JSON")
+
+UpdateLayoutConfig($c4ShapeInRow="2")
